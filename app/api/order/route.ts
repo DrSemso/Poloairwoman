@@ -5,6 +5,7 @@ import { createSupabasePublic, hasSupabase } from "@/lib/supabase";
 import { SITE } from "@/lib/site";
 import { rsd } from "@/lib/format";
 import { adminEmails, dbRpc, esc, hasDb, hasMail, sendMail } from "@/lib/server";
+import { pushToAdmins } from "@/lib/push";
 
 type Body = {
   customer?: Record<string, string>;
@@ -103,6 +104,14 @@ export async function POST(req: Request) {
   }${customer.note ? `<br><br>Napomena: ${esc(customer.note)}` : ""}</p>`;
 
   const mailed = await sendMail(adminEmails(), `Nova porudžbina ${number} — ${rsd(total)}`, `<h2 style="font-family:Arial,sans-serif">Nova porudžbina ${number}</h2>${who}${table}`, customer.email || undefined);
+
+  const pieces = items.reduce((s, i) => s + i.qty, 0);
+  await pushToAdmins({
+    title: `Nova porudžbina · ${rsd(total)}`,
+    body: `${customer.name}, ${customer.city} · ${pieces} ${pieces === 1 ? "artikal" : "artikla"}`,
+    url: `/admin/porudzbine?q=${encodeURIComponent(number)}`,
+    tag: number,
+  });
 
   if (!saved && !mailed) {
     return NextResponse.json({ error: `Porudžbina nije poslata. Pokušaj ponovo ili poruči telefonom: ${SITE.phone}` }, { status: 502 });
