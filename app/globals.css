@@ -583,6 +583,13 @@ a.adm-card:hover { border-color: var(--ink); }
 .adm-status-btns .adm-pill:hover { opacity: 1; }
 .adm-status-btns .adm-pill.on { opacity: 1; border-color: currentColor; }
 
+.adm-push { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--pink-pale); border: 1px solid var(--pink-soft); border-radius: 4px; padding: 16px 20px; margin-bottom: 18px; font-size: 14px; }
+.adm-push.on { background: #fff; border-color: var(--line); }
+.adm-push > div:first-child { flex: 1 1 260px; }
+.adm-push p { margin-top: 4px; color: var(--ink-soft); }
+.adm-push .adm-push-msg { color: var(--ink); font-weight: 500; }
+.adm-push-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.adm .adm-push .btn { padding: 10px 16px; }
 .adm-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; }
 .adm-tabs a { padding: 8px 14px; font-size: 13px; border-radius: 20px; border: 1px solid var(--line); background: #fff; }
 .adm-tabs a.on { background: var(--ink); color: #fff; border-color: var(--ink); }

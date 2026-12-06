@@ -19,6 +19,8 @@ export async function dbRpc(fn: string, args: Record<string, unknown>) {
     cache: "no-store",
   });
   if (!r.ok) throw new Error(`db ${r.status}: ${await r.text()}`);
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
 }
 
 export function adminEmails() {

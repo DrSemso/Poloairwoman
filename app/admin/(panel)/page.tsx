@@ -2,6 +2,8 @@ import Link from "next/link";
 import { requireAdmin, type OrderRow } from "@/lib/admin";
 import { rsd } from "@/lib/format";
 import OrderList from "@/components/admin/OrderList";
+import PushSetup from "@/components/admin/PushSetup";
+import { hasPush, vapidPublicKey } from "@/lib/push";
 
 export default async function AdminHome() {
   const { sb } = await requireAdmin();
@@ -39,6 +41,7 @@ export default async function AdminHome() {
           + Novi proizvod
         </Link>
       </div>
+      {hasPush && <PushSetup vapidKey={vapidPublicKey} />}
       <div className="adm-cards">
         {cards.map((c) => {
           const inner = (
