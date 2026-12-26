@@ -22,3 +22,10 @@ Bez ijednog od ta dva u produkciji, forma kupcu kaže da poruči telefonom.
 
 ## Stari linkovi
 `next.config.ts` preusmerava stare WooCommerce adrese (`/p/...`, `/k/...`, info stranice) na nove.
+
+## Merenje oglasa
+Radi samo kada su podešene sve tri promenljive; bez njih nema trake za kolačiće, skripte ni slanja.
+- `NEXT_PUBLIC_PRACENJE_URL` i `NEXT_PUBLIC_PRACENJE_KEY`: adresa alata i javni ključ klijenta.
+- `PRACENJE_TAJNI_KLJUC`: tajni ključ, samo na serveru.
+
+Skripta ništa ne čuva i ne šalje dok posetilac ne prihvati (`components/Tracking.tsx`). Porudžbinu šalje server (`lib/tracking-server.ts`), a greška u merenju ne utiče na kupovinu.

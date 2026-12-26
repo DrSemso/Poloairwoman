@@ -7,6 +7,7 @@ import { FAQ_GENERAL, SITE } from "@/lib/site";
 import { rsd } from "@/lib/format";
 import Gallery from "@/components/Gallery";
 import BuyBox, { AddButton } from "@/components/BuyBox";
+import { TrackView } from "@/components/Tracking";
 import { Faq, NewsletterSection, ProductGrid } from "@/components/Sections";
 import { IconCash, IconDrop, IconGift, IconReturn, IconShield, IconSparkle, IconTruck, IconPhone } from "@/components/Icons";
 
@@ -93,6 +94,7 @@ export default async function ProductPage({ params }: Props) {
           <span className="sep">/</span>
           {p.name}
         </nav>
+        <TrackView slug={p.slug} name={p.name} price={p.price} />
         <div className="pdp-grid">
           <Gallery images={p.images} name={p.name} badge={pct ? `−${pct}%` : undefined} />
           <div className="buy pdp-sticky">

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { revalidateTag } from "next/cache";
 import { CATALOG_TAG, getCatalog } from "@/lib/catalog";
 import { createSupabasePublic, hasSupabase } from "@/lib/supabase";
@@ -6,10 +6,12 @@ import { SITE } from "@/lib/site";
 import { rsd } from "@/lib/format";
 import { adminEmails, dbRpc, esc, hasDb, hasMail, sendMail } from "@/lib/server";
 import { pushToAdmins } from "@/lib/push";
+import { reportOrder } from "@/lib/tracking-server";
 
 type Body = {
   customer?: Record<string, string>;
   items?: { slug: string; qty: number }[];
+  visitor_id?: string | null;
 };
 
 const clip = (s: unknown, n: number) => String(s ?? "").trim().slice(0, n);
@@ -116,6 +118,8 @@ export async function POST(req: Request) {
   if (!saved && !mailed) {
     return NextResponse.json({ error: `Porudžbina nije poslata. Pokušaj ponovo ili poruči telefonom: ${SITE.phone}` }, { status: 502 });
   }
+
+  after(() => reportOrder({ number, total, customer, items, visitorId: clip(body.visitor_id, 40) }));
 
   if (customer.email) {
     await sendMail(

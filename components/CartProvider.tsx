@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { trackItems } from "@/lib/tracking";
 
 export type CartLine = {
   slug: string;
@@ -61,6 +62,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (ex) return ls.map((l) => (l.slug === line.slug ? { ...l, ...line, qty: Math.min(l.qty + qty, cap(line)) } : l));
       return [...ls, { ...line, qty: Math.min(qty, cap(line)) }];
     });
+    trackItems("add_to_cart", [{ id: line.slug, name: line.name, quantity: qty, price: line.price }]);
     if (openDrawer) setOpen(true);
   }, []);
 

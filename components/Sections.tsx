@@ -4,6 +4,7 @@ import { type Product, discountPct } from "@/lib/products";
 import { rsd } from "@/lib/format";
 import { IconCash, IconGift, IconInstagram, IconMail, IconPhone, IconReturn, IconTruck } from "./Icons";
 import Newsletter from "./Newsletter";
+import { CookieSettings } from "./Tracking";
 
 export function ProductCard({ p, priority }: { p: Product; priority?: boolean }) {
   const pct = discountPct(p);
@@ -191,6 +192,7 @@ export function Footer() {
           <span>© {new Date().getFullYear()} Poloair Woman · Sva prava zadržana</span>
           <span>
             <Link href="/uslovi-koriscenja">Uslovi korišćenja</Link> · <Link href="/politika-privatnosti">Politika privatnosti</Link>
+            <CookieSettings />
           </span>
         </div>
       </div>

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { FreeShipBar, shippingFor } from "@/components/CartDrawer";
 import { IconCash } from "@/components/Icons";
 import { rsd } from "@/lib/format";
+import { trackItems, trackingOn, visitorId } from "@/lib/tracking";
 
 type Form = { name: string; phone: string; email: string; address: string; city: string; zip: string; note: string };
 const EMPTY: Form = { name: "", phone: "", email: "", address: "", city: "", zip: "", note: "" };
@@ -30,6 +31,13 @@ export default function Checkout() {
   const [busy, setBusy] = useState(false);
   const [serverErr, setServerErr] = useState("");
   const shipping = shippingFor(subtotal);
+
+  const started = useRef(false);
+  useEffect(() => {
+    if (!ready || !lines.length || started.current) return;
+    started.current = true;
+    trackItems("begin_checkout", lines.map((l) => ({ id: l.slug, name: l.name, quantity: l.qty, price: l.price })));
+  }, [ready, lines]);
 
   if (!ready) return <div style={{ minHeight: 400 }} />;
 
@@ -74,7 +82,7 @@ export default function Checkout() {
       const r = await fetch("/api/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ customer: f, items: lines.map((l) => ({ slug: l.slug, qty: l.qty })) }),
+        body: JSON.stringify({ customer: f, items: lines.map((l) => ({ slug: l.slug, qty: l.qty })), visitor_id: visitorId() }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(data.error || "Greška");
@@ -120,7 +128,7 @@ export default function Checkout() {
             {busy ? "Šaljem porudžbinu…" : `Poruči · ${rsd(subtotal + shipping)}`}
           </button>
           <p className="consent">
-            Klikom na „Poruči“ prihvataš <Link href="/uslovi-koriscenja">uslove korišćenja</Link>. Tvoje podatke koristimo samo za dostavu ove porudžbine (
+            Klikom na „Poruči“ prihvataš <Link href="/uslovi-koriscenja">uslove korišćenja</Link>. Tvoje podatke koristimo {trackingOn ? "za dostavu ove porudžbine, a za merenje oglasa samo uz tvoj pristanak" : "samo za dostavu ove porudžbine"} (
             <Link href="/politika-privatnosti">politika privatnosti</Link>).
           </p>
         </div>

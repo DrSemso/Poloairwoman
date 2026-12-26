@@ -699,3 +699,11 @@ a.adm-card:hover { border-color: var(--ink); }
   .adm-table td:first-child a { white-space: nowrap; }
   .adm-card b { font-size: 21px; }
 }
+
+/* ============ SAGLASNOST ZA KOLAČIĆE ============ */
+.cookie-bar { position: fixed; left: 16px; bottom: 16px; z-index: 65; width: min(420px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; box-shadow: 0 10px 30px rgba(20,16,16,.12); font-size: 13.5px; line-height: 1.5; }
+.cookie-bar a { text-decoration: underline; text-underline-offset: 2px; }
+.cookie-bar div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.cookie-bar .btn, .cookie-bar .btn:hover { padding: 12px 8px; letter-spacing: 1px; }
+.foot-cookies { background: none; border: none; font: inherit; color: inherit; padding: 0; }
+.foot-cookies:hover { text-decoration: underline; }

@@ -1,4 +1,9 @@
 import { FAQ_GENERAL, SITE } from "./site";
+import { trackingOn } from "./tracking";
+
+const TRACKING_POLICY = `<p>Ako prihvatiš merenje oglasa, postavljamo kolačić <b>_ktv</b> koji traje do 90 dana i beležimo posećene stranice, proizvode, korpu, porudžbinu, IP adresu, vrstu pregledača i oglas sa kog dolaziš.</p>
+<p>Te podatke šaljemo kompanijama Meta, Google i TikTok da bismo znali koji oglasi dovode kupce. Uz porudžbinu šaljemo i email, telefon, ime, prezime i grad u šifrovanom (heširanom) obliku, a poštanski broj i državu u čitljivom obliku. Ove kompanije podatke mogu obrađivati i van Srbije.</p>
+<p>Podatke za uparivanje sa oglasima brišemo posle 30 dana. Pristanak možeš povući u svakom trenutku preko „Podešavanja kolačića“ u dnu stranice. Tada brišemo ono što je kod nas ostalo i prestajemo da šaljemo.</p>`;
 
 const fs = SITE.freeShippingFrom.toLocaleString("sr-RS");
 const sp = SITE.shippingPrice.toLocaleString("sr-RS");
@@ -133,13 +138,14 @@ ${contactLine}`,
 <li>za vođenje zakonski obavezne evidencije.</li>
 </ul>
 <h2>Sa kim delimo podatke</h2>
-<p>Podatke za dostavu prosleđujemo isključivo kurirskoj službi radi isporuke. Ne prodajemo i ne delimo podatke u druge svrhe.</p>
+<p>Podatke za dostavu prosleđujemo kurirskoj službi radi isporuke. ${trackingOn ? "Uz tvoj pristanak, podatke za merenje oglasa šaljemo i oglasnim platformama, kako je opisano pod „Kolačići“. Podatke ne prodajemo." : "Ne prodajemo i ne delimo podatke u druge svrhe."}</p>
 <h2>Plaćanje</h2>
 <p>Plaćanje se vrši isključivo pouzećem, pa na sajtu ne unosiš nikakve platne podatke.</p>
 <h2>Newsletter</h2>
 <p>Ako se prijaviš na obaveštenja, tvoju email adresu koristimo samo za vesti o novim modelima i akcijama. Odjaviti se možeš u svakom trenutku.</p>
 <h2>Kolačići</h2>
-<p>Sajt koristi lokalno skladište pregledača da zapamti sadržaj korpe. Ne koristimo kolačiće za praćenje bez tvoje saglasnosti.</p>
+<p>Sajt koristi lokalno skladište pregledača da zapamti sadržaj korpe${trackingOn ? " i tvoj izbor o kolačićima" : ""}. Ne koristimo kolačiće za praćenje bez tvoje saglasnosti.</p>
+${trackingOn ? TRACKING_POLICY : ""}
 <h2>Tvoja prava</h2>
 <p>Možeš zatražiti uvid, ispravku ili brisanje svojih podataka, osim onih koje moramo čuvati po zakonu.</p>
 ${contactLine}`,

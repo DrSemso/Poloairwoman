@@ -2,6 +2,7 @@ import { CartProvider } from "./CartProvider";
 import Header from "./Header";
 import CartDrawer, { type Suggestion } from "./CartDrawer";
 import { Footer } from "./Sections";
+import Tracking from "./Tracking";
 import { getCatalog } from "@/lib/catalog";
 
 // Predlozi za "Dodaj i ovo" u korpi: pristupačni komadi iz drugih kategorija
@@ -22,6 +23,7 @@ export default async function ShopChrome({ children }: { children: React.ReactNo
       <main>{children}</main>
       <Footer />
       <CartDrawer suggestions={suggestions} />
+      <Tracking />
     </CartProvider>
   );
 }
